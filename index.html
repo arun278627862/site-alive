@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Render Site Auto-Pinger</title>
+  <script>
+    function ping() {
+      fetch("https://running-oat-attendance-system.onrender.com/")
+        .then(res => console.log("Ping OK:", res.status))
+        .catch(err => console.error("Ping Error:", err));
+    }
+
+    // Ping every 5 minutes
+    setInterval(ping, 5 * 60 * 1000);
+
+    // Also ping once on load
+    window.onload = ping;
+  </script>
+</head>
+<body>
+  <h2>Auto-Pinger is Running 🚀</h2>
+  <p>This page will keep your Render site alive by pinging every 5 minutes.</p>
+</body>
+</html>
